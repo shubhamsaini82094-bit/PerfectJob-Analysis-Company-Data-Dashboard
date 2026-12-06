@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About the Company Analysis project, its data collection, cleaning, and visualization workflow.">
+  <title>About | Company Analysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="Company Analysis home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 3 43 14v20L24 45 5 34V14Z"/><path d="M30 15a11 11 0 1 0 0 18"/><path d="M30 18v12m0 0 7-12m-7 12h7"/></svg>
+      </span>
+      <span class="brand-name">Company <span>ANALYSIS</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('table') }}">Company Data</a>
+      <a class="active" href="{{ url_for('about') }}">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">ABOUT THE PROJECT</p>
+        <h1>Turning company data into <span>clear insights.</span></h1>
+        <p class="hero-text">Perfect job Analysis is a data analysis project built to organize company information and make it easier to explore, compare, and understand.</p>
+        <a class="primary-button" href="{{ url_for('dashboard') }}">Explore dashboard <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Decorative data analysis illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="data-card">
+          <div class="card-top"><span></span><span></span><span></span><b>DATA OVERVIEW</b></div>
+          <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="card-foot"><span>Collect</span><span>Clean</span><span>Analyze</span></div>
+        </div>
+        <div class="float-tag tag-one">Python</div><div class="float-tag tag-two">Pandas + NumPy</div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-intro">
+        <p class="eyebrow dark">THE PROJECT</p>
+        <h2>From raw information to useful company insights</h2>
+        <p>The project brings together data collection, data cleaning, and a simple web interface in one workflow.</p>
+      </div>
+      <div class="workflow">
+        <article class="workflow-card"><span class="step">01</span><div class="step-icon">⌕</div><h3>Web scraping</h3><p>Company information is collected from web sources through web scraping to create a dataset for analysis.</p></article>
+        <article class="workflow-card"><span class="step">02</span><div class="step-icon">↻</div><h3>Data cleaning</h3><p>Pandas and NumPy are used to prepare the data, work with columns and values, and make the dataset more suitable for analysis.</p></article>
+        <article class="workflow-card"><span class="step">03</span><div class="step-icon">▤</div><h3>Web application</h3><p>HTML and CSS provide the interface, while Flask connects the cleaned CSV dataset to the company table and dashboard.</p></article>
+      </div>
+    </section>
+
+    <section class="details-section">
+      <div class="details-copy">
+        <p class="eyebrow">WHAT YOU CAN EXPLORE</p>
+        <h2>A simple view of company information</h2>
+        <p>The application is designed to make company records easier to browse. Depending on the available fields, visitors can review company names, ratings, industries, employee-size ranges, company types, company age, and locations.</p>
+        <ul><li>Browse company records in a table.</li><li>Filter the data using available company attributes.</li><li>View charts that summarize rating, industry, workforce size, and location patterns.</li></ul>
+      </div>
+      <div class="tech-panel">
+        <p class="eyebrow dark">TECHNOLOGY STACK</p>
+        <div class="tech-row"><span class="tech-badge html">5</span><div><b>HTML5</b><small>Page structure and content</small></div></div>
+        <div class="tech-row"><span class="tech-badge css">✦</span><div><b>CSS3</b><small>Layout, colors, and responsive styling</small></div></div>
+        <div class="tech-row"><span class="tech-badge py">Py</span><div><b>Python + Flask</b><small>Routes and data delivery to templates</small></div></div>
+        <div class="tech-row"><span class="tech-badge pd">▦</span><div><b>Pandas + NumPy</b><small>Dataset processing and cleaning</small></div></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="eyebrow">THE GOAL</p>
+      <h2>Make company data easier to understand.</h2>
+      <p>This is an educational data-analysis project. The quality of insights depends on the source data, cleaning steps, and fields available in the dataset.</p>
+      <a class="primary-button" href="{{ url_for('table') }}">View company data <span>→</span></a>
+    </section>
+  </main>
+
+  <footer class="footer"><span>© 2026 Perfect Job Analysis</span><span>Collect · Clean · Explore</span></footer>
+</body>
+</html>

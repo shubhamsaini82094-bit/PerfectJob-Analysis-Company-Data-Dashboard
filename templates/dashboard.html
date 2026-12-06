@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | PerfectJobAnalysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="PerfectJob Analysis home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" focusable="false">
+          <path d="M20 2.5 35.2 11.3 35.2 28.7 20 37.5 4.8 28.7 4.8 11.3Z" />
+          <path d="M20 9 29.5 14.5 29.5 25.5 20 31 10.5 25.5 10.5 14.5Z" />
+        </svg>
+      </span>
+      <span class="brand-text">PerfectJob<span>Analysis</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a class="active" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('table') }}">Company</a>
+      <a href="{{ url_for('home') }}#about">About</a>
+    </nav>
+  </header>
+
+  <main class="dashboard-wrap">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">PERFECTJOBANALYSIS / INSIGHTS</p>
+        <h1>Job Market <span>Dashboard</span></h1>
+        <p class="subheading">Compare companies, ratings, industries and workforce sizes .</p>
+      </div>
+      <div class="updated-pill"><span></span> DATASET OVERVIEW</div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Dataset summary">
+      <article class="kpi-card">
+        <div class="kpi-top"><span class="kpi-icon blue">▦</span><span class="kpi-tag">COMPANIES</span></div>
+        <p class="kpi-label">Company records</p>
+        <h2>{{cmpy_record}}</h2>
+        <p class="kpi-note">{{cmpy_record}} rows  </p>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-top"><span class="kpi-icon cyan">⌖</span><span class="kpi-tag">LOCATION</span></div>
+        <p class="kpi-label">Cities covered</p>
+        <h2>{{cmpy_unique}}</h2>
+        <p class="kpi-note">Citys</p>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-top"><span class="kpi-icon purple">★</span><span class="kpi-tag">OUT OF 5</span></div>
+        <p class="kpi-label">Average company rating</p>
+        <h2>{{cmpy_rating}}<span class="small-unit">/ 5</span></h2>
+        <p class="kpi-note">Across non-missing ratings average</p>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-top"><span class="kpi-icon pink">✓</span><span class="kpi-tag">DATA QUALITY</span></div>
+        <p class="kpi-label">Ratings available</p>
+        <h2>{{cmpy_rating_avlable}}<span class="small-unit">%</span></h2>
+        <p class="kpi-note">Percentage of records with a rating</p>
+      </article>
+    </section>
+
+    <div class="section-title">
+      <div><p class="eyebrow">VISUAL ANALYSIS</p><h2>Explore the market</h2></div>
+      <p class="section-caption">Charts update automatically when you apply company filters.</p>
+    </div>
+
+    <section class="charts-grid">
+      <article class="chart-card chart-large">
+        <div class="chart-header"><div><span class="chart-index">01</span><h3>Company Rating Comparison by Company type</h3></div><span class="chart-type">Clustered column chart</span></div>
+        <p class="chart-description">Compare the average company rating in each Company type.</p>
+        <div class="chart-placeholder">
+          <img src="data:image/png;base64,{{ plot_url1 }}" alt="Seaborn Plot">
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-header"><div><span class="chart-index">02</span><h3>Rating Distribution</h3></div><span class="chart-type">Horizontal bar</span></div>
+        <p class="chart-description">See how many companies fall into each rating range.</p>
+        <div class="chart-placeholder compact">
+          <img src="data:image/png;base64,{{ plot_url2 }}" alt="Seaborn Plot">
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-header"><div><span class="chart-index">03</span><h3>Top 10 Industries by Number of Companies</h3></div><span class="chart-type">Horizontal bar</span></div>
+        <p class="chart-description">See which industries have the most company records in the filtered data.</p>
+        <div class="chart-placeholder compact">
+          <img src="data:image/png;base64,{{ plot_url3 }}" alt="Seaborn Plot">
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-header"><div><span class="chart-index">04</span><h3>Company Distribution by Employee Size</h3></div><span class="chart-type">vartical bar</span></div>
+        <p class="chart-description">Compare companies across employee-size ranges.</p>
+        <div class="chart-placeholder compact">
+          <img src="data:image/png;base64,{{ plot_url4 }}" alt="Seaborn Plot">
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-header"><div><span class="chart-index">05</span><h3>Top 10 Locations by Number of Companies</h3></div><span class="chart-type">Horizontal bar</span></div>
+        <p class="chart-description">See the locations with the largest number of company records.</p>
+        <div class="chart-placeholder compact">
+          <img src="data:image/png;base64,{{ plot_url5 }}" alt="Seaborn Plot">
+        </div>
+      </article>
+
+
+
+    <section class="insight-row">
+      <div class="insight-card">
+        <span class="insight-mark">i</span>
+        <div><h3>What your dataset contains</h3><p>Both CSV files include company name, company rating and a text field with industry, employee range, ownership/recognition, company age and city information. The chart recommendations above use these fields.</p></div>
+      </div>
+      <div class="insight-card caution">
+        <span class="insight-mark">!</span>
+        <div><h3>Before building the charts</h3><p>Extract industry, employee size and company age from <code>other_data</code>. Remove the <code>Unnamed: 0</code> index column, check duplicate companies, and handle missing ratings. These CSVs list companies, not individual job vacancies, so avoid labeling the row count as “jobs available.”</p></div>
+      </div>
+    </section>
+    <footer class="footer"><span>© 2026 PerfectJobAnalysis</span><span>Company insights for smarter career decisions</span></footer>
+  </main>
+</body>
+</html>
